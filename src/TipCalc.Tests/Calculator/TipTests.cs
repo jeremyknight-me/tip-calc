@@ -4,10 +4,27 @@ namespace JK.TipCalc.Tests.Calculator;
 
 public class TipTests
 {
+    public static TheoryData<decimal, int, decimal, decimal> MealValues => new()
+    {
+        { 2.0m, 20, 10.0m, 0m },
+        { 20.0m, 20, 100m, 0m },
+        { 20.0m, 20, 50.0m, 50.0m }
+    };
+
+    public static TheoryData<decimal, decimal, decimal> RoundDownValues => new()
+    {
+        { 0.3m, 6.0m, 5.70m },
+        { 2.79m, 18.0m, 15.21m }
+    };
+
+    public static TheoryData<decimal, decimal, decimal> RoundUpValues => new()
+    {
+        { 1.3m, 7.0m, 5.70m },
+        { 3.79m, 19.0m, 15.21m }
+    };
+
     [Theory]
-    [InlineData(2.0, 20, 10.0, 0)]
-    [InlineData(20.0, 20, 100, 0)]
-    [InlineData(20.0, 20, 50.0, 50.0)]
+    [MemberData(nameof(MealValues))]
     public void SetMealValues_Theories(decimal expected, int percent, decimal amount, decimal discount)
     {
         var sut = Tip.Create(percent);
@@ -16,8 +33,7 @@ public class TipTests
     }
 
     [Theory]
-    [InlineData(0.3, 6.0, 5.70)]
-    [InlineData(2.79, 18.0, 15.21)]
+    [MemberData(nameof(RoundDownValues))]
     public void RoundDown_Theories(decimal expectedTip, decimal expectedTotal, decimal amount)
     {
         var sut = Tip.Create(20);
@@ -28,8 +44,7 @@ public class TipTests
     }
 
     [Theory]
-    [InlineData(1.3, 7.0, 5.70)]
-    [InlineData(3.79, 19.0, 15.21)]
+    [MemberData(nameof(RoundUpValues))]
     public void RoundUp_Theories(decimal expectedTip, decimal expectedTotal, decimal amount)
     {
         var sut = Tip.Create(20);

@@ -26,7 +26,7 @@ jobs:
       - name: Setup dotnet
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
       - name: Publish App
         run: dotnet publish src/TipCalc/TipCalc.csproj -c Release -o dist
       - name: Build And Deploy

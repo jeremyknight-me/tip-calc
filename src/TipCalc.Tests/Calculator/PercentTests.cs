@@ -11,7 +11,7 @@ public class PercentTests
     public void SetValue_Int_Theories(int expected, int value)
     {
         var sut = Percent.Create(0);
-        sut.SetValue(value);
+        sut.Value = value;
         Assert.Equal(expected, sut.Value);
     }
 
@@ -21,7 +21,7 @@ public class PercentTests
     public void SetValue_Int_OutOfRangeException_Theories(int value)
     {
         var sut = Percent.Create(0);
-        _ = Assert.Throws<InvalidPercentException>(() => sut.SetValue(value));
+        _ = Assert.Throws<InvalidPercentException>(() => sut.Value = value);
         
     }
 }

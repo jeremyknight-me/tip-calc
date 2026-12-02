@@ -17,7 +17,7 @@ TipCalc is a small Blazor Progressive Web App (PWA) for calculating tips and man
 ## Development
 
 ### Prerequisites
-- .NET SDK (match project target framework; see project files)
+- .NET 11 SDK
 - Optional: Visual Studio or Visual Studio Code
 
 Verify .NET is installed:
